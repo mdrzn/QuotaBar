@@ -16,7 +16,19 @@ Quanta quota settimanale hai già usato? QuotaBar mostra **Claude Code** e **Cod
 2. Fai doppio clic sul file e segui la procedura di installazione. Il Mac può chiedere la password di un amministratore.
 3. Apri **Applicazioni → QuotaBar**. L’app compare nella barra dei menu vicino all’orologio. Puoi attivare **Apri al login** dal pannello.
 
-**Avviso macOS** — Il pacchetto non è firmato con Developer ID né notarizzato da Apple. Se il Mac lo blocca, verifica di averlo scaricato da questa pagina e consulta la [guida Apple](https://support.apple.com/it-it/guide/mac-help/mh40616/mac). Se ti fidi della provenienza, dopo il primo tentativo puoi scegliere **Impostazioni di Sistema → Privacy e sicurezza → Apri comunque**, se disponibile. Sui Mac aziendali può essere necessario l’intervento dell’amministratore IT.
+### Se macOS blocca l’installazione
+
+Il pacchetto non è firmato con Developer ID né notarizzato da Apple. Se macOS indica che non può verificare lo sviluppatore o la sicurezza del pacchetto, procedi solo se hai scaricato il file dalla [release ufficiale di QuotaBar](https://github.com/mdrzn/QuotaBar/releases/latest) e ti fidi della sua provenienza.
+
+1. Dopo il doppio clic sul file `.pkg`, chiudi l’avviso senza spostare il file nel Cestino.
+2. Apri il menu **Apple () → Impostazioni di Sistema → Privacy e sicurezza**.
+3. Scorri fino alla sezione **Sicurezza**. Cerca il messaggio relativo a QuotaBar e fai clic su **Apri comunque**.
+4. Se richiesto, usa Touch ID o inserisci la password del Mac. Conferma con **Apri** o **Apri comunque**.
+5. Segui le istruzioni dell’installer. Al termine apri **Applicazioni → QuotaBar**.
+
+**Non trovi “Apri comunque”?** Fai di nuovo doppio clic sul file `.pkg` e torna subito in **Privacy e sicurezza**. Su un Mac aziendale l’opzione potrebbe essere disabilitata. In quel caso contatta il reparto IT.
+
+Se macOS segnala che il file è danneggiato o contiene software dannoso, interrompi l’installazione. [Guida Apple sulla sicurezza delle app](https://support.apple.com/it-it/102445)
 
 ### Servizi necessari
 

@@ -1,0 +1,7 @@
+QuotaBar è pronta.
+
+1. Apri la cartella Applicazioni e fai doppio clic su QuotaBar.
+2. Cerca l’asterisco e il simbolo del terminale nella barra dei menu, vicino all’orologio.
+3. Fai clic sulle percentuali per vedere le quote e i prossimi reset. Se vuoi, attiva “Apri al login”.
+
+Se vedi un trattino, verifica che il servizio sia configurato. Trovi la guida su https://github.com/mdrzn/QuotaBar

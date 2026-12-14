@@ -2,6 +2,8 @@
 
 Quanta quota settimanale hai già usato? QuotaBar mostra **Claude Code** e **Codex** nella barra dei menu di macOS. Un clic apre le percentuali per sessione e settimana, il tempo al prossimo reset e i crediti Codex disponibili.
 
+**[Scarica QuotaBar 1.0.0 per Mac](https://github.com/mdrzn/QuotaBar/releases/download/v1.0.0/QuotaBar-1.0.0-macOS-universal.pkg)** · macOS 14 o successivo · Apple Silicon e Intel
+
 ![Barra dei menu con le due percentuali](docs/menu.png)
 
 ![Pannello di QuotaBar con dati di esempio](docs/panel.png)
@@ -10,14 +12,24 @@ Quanta quota settimanale hai già usato? QuotaBar mostra **Claude Code** e **Cod
 
 ## Installazione
 
-Serve un Mac con macOS 14 o successivo, i Command Line Tools di Apple con Swift e Python 3 in `/usr/bin/python3`. Testato su Apple Silicon con macOS 27. Se mancano gli strumenti di sviluppo, esegui `xcode-select --install` e attendi il completamento.
+1. Scarica il file **.pkg** dal link sopra. Se QuotaBar è già aperta, scegli **Esci** dal suo pannello.
+2. Fai doppio clic sul file e segui la procedura di installazione. Il Mac può chiedere la password di un amministratore.
+3. Apri **Applicazioni → QuotaBar**. L’app compare nella barra dei menu vicino all’orologio. Puoi attivare **Apri al login** dal pannello.
+
+**Avviso macOS** — Il pacchetto non è firmato con Developer ID né notarizzato da Apple. Se il Mac lo blocca, verifica di averlo scaricato da questa pagina e consulta la [guida Apple](https://support.apple.com/it-it/guide/mac-help/mh40616/mac). Se ti fidi della provenienza, dopo il primo tentativo puoi scegliere **Impostazioni di Sistema → Privacy e sicurezza → Apri comunque**, se disponibile. Sui Mac aziendali può essere necessario l’intervento dell’amministratore IT.
+
+### Servizi necessari
+
+L’installer include QuotaBar. Non servono Python, Xcode o compilazione. Le applicazioni da monitorare vanno configurate separatamente. Le sole app web non bastano.
 
 Configura i servizi che vuoi usare. Se uno manca, l'altro continua ad aggiornarsi.
 
 - **Codex** richiede la [CLI di Codex](https://github.com/openai/codex) con accesso effettuato e un account che espone i limiti di utilizzo.
 - **Claude Code** richiede [Claude Code](https://code.claude.com/docs/en/overview) con accesso effettuato, Node.js e [ccstatusline](https://github.com/sirmalloc/ccstatusline). La versione provata è installabile con `npm install -g ccstatusline@2.2.34`. QuotaBar riconosce anche quella versione nella cache locale di npx.
 
-Compila e apri l’app dal Terminale.
+### Compilazione facoltativa
+
+Per compilare dai sorgenti servono gli strumenti di sviluppo Apple con Swift. La build crea una app universale con firma locale ad hoc.
 
 ```sh
 git clone https://github.com/mdrzn/QuotaBar.git
@@ -38,7 +50,7 @@ Per tenerla nella cartella Applicazioni personale, esci da QuotaBar e sposta `bu
 
 ## Dati e dipendenze
 
-L’interfaccia SwiftUI e AppKit avvia un piccolo lettore Python che usa solo la libreria standard. Codex espone i limiti tramite `account/rateLimits/read` su stdio. Per Claude il lettore esegue ccstatusline con una configurazione separata, legge la sua cache locale e interroga `claude auth status --json` per il piano.
+Il lettore delle quote e l’interfaccia sono scritti in Swift. Codex espone i limiti tramite `account/rateLimits/read` su stdio. Per Claude il lettore esegue ccstatusline con una configurazione separata, legge la sua cache locale e interroga `claude auth status --json` per il piano.
 
 Le CLI possono contattare i rispettivi servizi con le autorizzazioni già presenti sul Mac. QuotaBar non richiede una chiave API aggiuntiva, permessi di Accessibilità o registrazione dello schermo. Non include telemetria propria. Le interfacce delle CLI e la struttura della cache possono cambiare.
 
@@ -49,8 +61,7 @@ Se un servizio resta vuoto, controlla che i suoi comandi siano disponibili in `~
 I test usano dati sintetici e non richiedono account. Dopo la build, la modalità di anteprima rigenera le immagini in `docs/` con numeri di esempio.
 
 ```sh
-/usr/bin/python3 -m unittest discover -s tests -v
-./build.sh
+./release.sh  # compila, esegue i test e verifica il pacchetto
 build/QuotaBar.app/Contents/MacOS/QuotaBar --preview
 ```
 

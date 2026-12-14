@@ -3,46 +3,6 @@ import AppKit
 import ServiceManagement
 import SwiftUI
 
-struct Limit: Codable {
-  let label: String
-  let pct: Double
-  let reset: Double?
-  var expired: Bool {
-    if let reset { return reset <= Date().timeIntervalSince1970 }
-    return false
-  }
-  var value: String { expired ? "—" : "\(Int(pct.rounded()))%" }
-  var resetLine: String {
-    guard let reset else { return "Orario di reset non disponibile" }
-    let date = Date(timeIntervalSince1970: reset.rounded())
-    let f = DateFormatter()
-    f.locale = Locale(identifier: "it_IT")
-    f.dateFormat =
-      Calendar.current.isDateInToday(date) ? "'oggi alle' HH:mm" : "EEE d MMM 'alle' HH:mm"
-    let m = max(0, Int(ceil(date.timeIntervalSinceNow / 60)))
-    let delta =
-      m >= 1440 ? "\(m/1440) g \(m%1440/60) h" : (m >= 60 ? "\(m/60) h \(m%60) min" : "\(m) min")
-    return expired
-      ? "Reset trascorso · in attesa di dati" : "Reset \(f.string(from:date))  ·  tra \(delta)"
-  }
-}
-struct Usage: Codable {
-  let plan: String
-  let rows: [Limit]
-  let stamp: Double
-  let credits: Double?
-  var weekly: Limit? { rows.first { $0.label == "Settimana" } }
-  var old: Bool { Date().timeIntervalSince1970 - stamp > 900 }
-  var time: String {
-    let f = DateFormatter()
-    f.dateFormat = old ? "dd/MM HH:mm" : "HH:mm"
-    return f.string(from: Date(timeIntervalSince1970: stamp))
-  }
-}
-struct Payload: Codable {
-  var claude: Usage?
-  var codex: Usage?
-}
 let clay = Color(red: 0.94, green: 0.54, blue: 0.39)
 let mint = Color(red: 0.35, green: 0.84, blue: 0.72)
 let dim = Color.white.opacity(0.62)
@@ -79,28 +39,15 @@ final class Model: ObservableObject {
     if busy { return }
     busy = true
     DispatchQueue.global(qos: .utility).async {
-      let proc = Process()
-      let pipe = Pipe()
-      proc.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
-      proc.arguments = [Bundle.main.path(forResource: "read", ofType: "py") ?? "read.py"]
-      proc.standardOutput = pipe
-      proc.standardError = FileHandle.nullDevice
-      var value: Payload?
-      do {
-        try proc.run()
-        let bytes = pipe.fileHandleForReading.readDataToEndOfFile()
-        proc.waitUntilExit()
-        value = try JSONDecoder().decode(Payload.self, from: bytes)
-      } catch {}
-      let result = value
+      let result = Payload(claude: Providers.claude(), codex: Providers.codex())
       DispatchQueue.main.async {
         self.failures = []
-        if let c = result?.claude {
+        if let c = result.claude {
           self.data.claude = c
         } else {
           self.failures.insert("Claude Code")
         }
-        if let c = result?.codex { self.data.codex = c } else { self.failures.insert("Codex") }
+        if let c = result.codex { self.data.codex = c } else { self.failures.insert("Codex") }
         self.busy = false
         self.update?()
       }
@@ -300,6 +247,11 @@ final class Controller: NSObject, NSApplicationDelegate {
       NSApp.activate(ignoringOtherApps: true)
     }
   }
+}
+signal(SIGPIPE, SIG_IGN)
+if CommandLine.arguments.contains("--check-providers") {
+  print("Claude Code", Providers.claude() != nil, "Codex", Providers.codex() != nil)
+  exit(0)
 }
 let app = NSApplication.shared
 let delegate = Controller()

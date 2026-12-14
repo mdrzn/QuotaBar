@@ -1,0 +1,9 @@
+QuotaBar 1.0.0 per macOS
+
+Visualizza le quote di Claude Code e Codex nella barra dei menu. L’app richiede macOS 14 o successivo e funziona su Mac con chip Apple o Intel.
+
+Prima di continuare, esci da QuotaBar se è già aperta.
+
+Per vedere le quote, accedi alla CLI del servizio che utilizzi. La sezione Claude Code richiede anche Node.js e ccstatusline. Se usi solo Codex, puoi ignorare questi due componenti.
+
+Questo pacchetto installa QuotaBar in Applicazioni. Non installa le CLI e non modifica la configurazione del terminale.

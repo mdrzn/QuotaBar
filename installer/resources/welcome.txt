@@ -1,4 +1,4 @@
-QuotaBar 1.0.0 per macOS
+QuotaBar @VERSION@ per macOS
 
 Visualizza le quote di Claude Code e Codex nella barra dei menu. L’app richiede macOS 14 o successivo e funziona su Mac con chip Apple o Intel.
 

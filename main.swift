@@ -149,6 +149,7 @@ struct Panel: View {
             })
         ).toggleStyle(.switch).controlSize(.mini)
         Spacer()
+        if !CommandLine.arguments.contains("--preview") { UpdateMenu(); Spacer() }
         Button("Esci") { NSApplication.shared.terminate(nil) }
       }.font(.system(size: 12)).foregroundStyle(dim).padding(.horizontal, 6).padding(.vertical, 3)
     }.padding(13).frame(width: 348).background(bg).foregroundStyle(.white).buttonStyle(.plain)
@@ -161,6 +162,7 @@ final class Controller: NSObject, NSApplicationDelegate {
   var item: NSStatusItem!
   var host: NSHostingController<Panel>!
   func applicationDidFinishLaunching(_ notification: Notification) {
+    if !CommandLine.arguments.contains("--preview") { _ = Updates.shared }
     item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     item.button?.target = self
     item.button?.action = #selector(toggle)

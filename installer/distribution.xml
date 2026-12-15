@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
-  <title>QuotaBar 1.0.0</title>
+  <title>QuotaBar @VERSION@</title>
   <welcome file="welcome.txt" mime-type="text/plain"/>
   <conclusion file="conclusion.txt" mime-type="text/plain"/>
   <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
@@ -8,5 +8,5 @@
   <volume-check><allowed-os-versions><os-version min="14.0"/></allowed-os-versions></volume-check>
   <choices-outline><line choice="app"/></choices-outline>
   <choice id="app" visible="false" title="QuotaBar"><pkg-ref id="io.github.mdrzn.QuotaBar"/></choice>
-  <pkg-ref id="io.github.mdrzn.QuotaBar" version="1.0.0" onConclusion="none">QuotaBar-component.pkg</pkg-ref>
+  <pkg-ref id="io.github.mdrzn.QuotaBar" version="@VERSION@" onConclusion="none">QuotaBar-component.pkg</pkg-ref>
 </installer-gui-script>

@@ -2,7 +2,7 @@
 
 Quanta quota settimanale hai già usato? QuotaBar mostra **Claude Code** e **Codex** nella barra dei menu di macOS. Un clic apre le percentuali per sessione e settimana, il tempo al prossimo reset e i crediti Codex disponibili.
 
-**[Scarica QuotaBar 1.1.0 per Mac](https://github.com/mdrzn/QuotaBar/releases/download/v1.1.0/QuotaBar-1.1.0-macOS-universal.pkg)** · macOS 14 o successivo · Apple Silicon e Intel
+**[Scarica QuotaBar 1.2.0 per Mac](https://github.com/mdrzn/QuotaBar/releases/download/v1.2.0/QuotaBar-1.2.0-macOS-universal.pkg)** · macOS 14 o successivo · Apple Silicon e Intel
 
 ![Barra dei menu con le due percentuali](docs/menu.png)
 
@@ -54,7 +54,7 @@ Per tenerla nella cartella Applicazioni personale, esci da QuotaBar e sposta `bu
 
 ## Aggiornamenti
 
-Installa la versione 1.1.0 una volta con il pacchetto sopra. Dal menu **Aggiornamenti** puoi cercare una nuova versione, disattivare il controllo giornaliero su GitHub o scegliere se installarla alla chiusura. Sparkle verifica le firme del feed e dello ZIP prima di estrarre l’app.
+QuotaBar 1.2.0 può riavviarsi per applicare un aggiornamento verificato dopo 30 secondi senza input, con il pannello chiuso e la lettura delle quote terminata. Disattiva il riavvio in **Aggiornamenti** per installare alla chiusura oppure disattiva il download automatico per scegliere quando scaricare. Sparkle verifica le firme del feed e dello ZIP.
 
 La prima compilazione scarica Sparkle e ne verifica il checksum. Per pubblicare una release, salva la nuova `VERSION` in un commit ed esegui `./prepare-release.sh` con la chiave originale nel Portachiavi (`io.github.mdrzn.QuotaBar`). Pubblica insieme i quattro file di `dist/vX.Y.Z` nella release stabile `vX.Y.Z` su GitHub. Conserva una copia privata della chiave fuori dal repository.
 

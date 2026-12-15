@@ -9,7 +9,7 @@ if [ -L "$app" ]; then exit 1; fi
 rm -rf "$app"
 mkdir -p "$app/Contents/"{MacOS,Resources}
 for arch in arm64 x86_64; do
-  swiftc -F "$sdk" -framework Sparkle -Xlinker -rpath -Xlinker '@executable_path/../Frameworks' -target "${arch}-apple-macosx14.0" -O main.swift Providers.swift Updates.swift -o "build/QuotaBar-$arch"
+  swiftc -F "$sdk" -framework Sparkle -Xlinker -rpath -Xlinker '@executable_path/../Frameworks' -target "${arch}-apple-macosx14.0" -O main.swift Providers.swift Updates.swift IdleRestart.swift -o "build/QuotaBar-$arch"
 done
 lipo -create build/QuotaBar-{arm64,x86_64} -output "$app/Contents/MacOS/QuotaBar"
 cp LICENSE usage.json "$app/Contents/Resources/"

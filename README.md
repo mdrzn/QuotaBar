@@ -1,5 +1,7 @@
 # QuotaBar
 
+[![Download delle release](https://img.shields.io/github/downloads/mdrzn/QuotaBar/total?color=2ea44f)](https://github.com/mdrzn/QuotaBar/releases)
+
 Quanta quota settimanale hai già usato? QuotaBar mostra **Claude Code** e **Codex** nella barra dei menu di macOS. Un clic apre le percentuali per sessione e settimana, il tempo al prossimo reset e i crediti Codex disponibili.
 
 **[Scarica QuotaBar 1.2.0 per Mac](https://github.com/mdrzn/QuotaBar/releases/download/v1.2.0/QuotaBar-1.2.0-macOS-universal.pkg)** · macOS 14 o successivo · Apple Silicon e Intel

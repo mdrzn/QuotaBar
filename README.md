@@ -1,6 +1,4 @@
-# QuotaBar
-
-[![Download delle release](https://img.shields.io/github/downloads/mdrzn/QuotaBar/total?color=2ea44f)](https://github.com/mdrzn/QuotaBar/releases)
+# QuotaBar <a href="https://github.com/mdrzn/QuotaBar/releases"><img align="right" height="20" src="https://img.shields.io/github/downloads/mdrzn/QuotaBar/total?color=2ea44f" alt="Download delle release"></a>
 
 Quanta quota settimanale hai già usato? QuotaBar mostra **Claude Code** e **Codex** nella barra dei menu di macOS. Un clic apre le percentuali per sessione e settimana, il tempo al prossimo reset e i crediti Codex disponibili.
 

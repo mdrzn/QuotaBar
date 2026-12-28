@@ -1,47 +1,49 @@
-# QuotaBar <a href="https://github.com/mdrzn/QuotaBar/releases"><img align="right" height="20" src="https://img.shields.io/github/downloads/mdrzn/QuotaBar/total?color=2ea44f" alt="Download delle release"></a>
+# <a href="https://github.com/mdrzn/QuotaBar/releases"><img align="right" height="20" src="https://img.shields.io/github/downloads/mdrzn/QuotaBar/total?color=2ea44f" alt="Release downloads"></a> <a href="README.it.md" title="Italiano"><img align="right" width="22" height="22" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1ee-1f1f9.png?v8" alt="IT"></a><a href="README.md" title="English"><img align="right" width="22" height="22" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1ec-1f1e7.png?v8" alt="EN"></a>&nbsp; QuotaBar
 
-Quanta quota settimanale hai già usato? QuotaBar mostra **Claude Code** e **Codex** nella barra dei menu di macOS. Un clic apre le percentuali per sessione e settimana, il tempo al prossimo reset e i crediti Codex disponibili.
+How much of your weekly quota have you used? QuotaBar shows **Claude Code** and **Codex** usage in the macOS menu bar. Click to see session and weekly usage, time until reset, and remaining Codex credits.
 
-**[Scarica QuotaBar 1.2.0 per Mac](https://github.com/mdrzn/QuotaBar/releases/download/v1.2.0/QuotaBar-1.2.0-macOS-universal.pkg)** · macOS 14 o successivo · Apple Silicon e Intel
+**[Download QuotaBar 1.2.0 for Mac](https://github.com/mdrzn/QuotaBar/releases/download/v1.2.0/QuotaBar-1.2.0-macOS-universal.pkg)** · macOS 14 or later · Apple Silicon and Intel
 
-![Barra dei menu con le due percentuali](docs/menu.png)
+![Menu bar with the two percentages](docs/menu.png)
 
-![Pannello di QuotaBar con dati di esempio](docs/panel.png)
+![QuotaBar panel with example data](docs/panel.png)
 
-*Anteprima con dati fittizi. L’interfaccia è in italiano.*
+*The preview uses sample data. The interface is in Italian.*
 
-## Installazione
+## Installation
 
-1. Scarica il file **.pkg** dal link sopra. Se QuotaBar è già aperta, scegli **Esci** dal suo pannello.
-2. Fai doppio clic sul file e segui la procedura di installazione. Il Mac può chiedere la password di un amministratore.
-3. Apri **Applicazioni → QuotaBar**. L’app compare nella barra dei menu vicino all’orologio. Puoi attivare **Apri al login** dal pannello.
+1. Download the **.pkg** file above. If QuotaBar is running, choose **Esci** (Quit) from its menu.
+2. Double-click the file and follow the installation procedure. macOS may ask for an administrator password.
+3. Open **Applications → QuotaBar**. The app appears in the menu bar next to the clock. Enable **Apri al login** (Open at login) to start it automatically.
 
-### Se macOS blocca l’installazione
+### If macOS blocks the installation
 
-Il pacchetto non è firmato con Developer ID né notarizzato da Apple. Se macOS indica che non può verificare lo sviluppatore o la sicurezza del pacchetto, procedi solo se hai scaricato il file dalla [release ufficiale di QuotaBar](https://github.com/mdrzn/QuotaBar/releases/latest) e ti fidi della sua provenienza.
+The package is not signed with a Developer ID nor notarized by Apple. If macOS indicates it cannot verify the developer or the package's security, proceed only if you downloaded the file from the [official QuotaBar release](https://github.com/mdrzn/QuotaBar/releases/latest) and trust its source.
 
-1. Dopo il doppio clic sul file `.pkg`, chiudi l’avviso senza spostare il file nel Cestino.
-2. Apri il menu **Apple () → Impostazioni di Sistema → Privacy e sicurezza**.
-3. Scorri fino alla sezione **Sicurezza**. Cerca il messaggio relativo a QuotaBar e fai clic su **Apri comunque**.
-4. Se richiesto, usa Touch ID o inserisci la password del Mac. Conferma con **Apri** o **Apri comunque**.
-5. Segui le istruzioni dell’installer. Al termine apri **Applicazioni → QuotaBar**.
+1. After double-clicking the file `.pkg`, close the warning without moving the file to Trash.
+2. Open the **Apple () → System Settings → Privacy & Security** menu.
+3. Scroll to the **Security** section. Look for the message about QuotaBar and click **Open Anyway**.
+4. If prompted, use Touch ID or enter your Mac password. Confirm with **Open** or **Open Anyway**.
+5. Follow the installer instructions. At the end, open **Applications → QuotaBar**.
 
-**Non trovi “Apri comunque”?** Fai di nuovo doppio clic sul file `.pkg` e torna subito in **Privacy e sicurezza**. Su un Mac aziendale l’opzione potrebbe essere disabilitata. In quel caso contatta il reparto IT.
+**Don't see “Open Anyway”?** Double-click the file `.pkg` again and return immediately to **Privacy & Security**. On a Mac in a business environment, this option might be disabled. In that case, contact your IT department.
 
-Se macOS segnala che il file è danneggiato o contiene software dannoso, interrompi l’installazione. [Guida Apple sulla sicurezza delle app](https://support.apple.com/it-it/102445)
+If macOS reports that the file is damaged or contains malicious software, stop the installation. [Apple guide on app security](https://support.apple.com/it-it/102445)
 
-### Servizi necessari
+<a id="servizi-necessari"></a>
 
-L’installer include QuotaBar. Non servono Python, Xcode o compilazione. Le applicazioni da monitorare vanno configurate separatamente. Le sole app web non bastano.
+### Required services
 
-Configura i servizi che vuoi usare. Se uno manca, l'altro continua ad aggiornarsi.
+The installer includes QuotaBar. You don’t need Python, Xcode or a manual build. Set up the command-line tools for the services you want to monitor. Using the web apps alone won’t provide usage data.
 
-- **Codex** richiede la [CLI di Codex](https://github.com/openai/codex) con accesso effettuato e un account che espone i limiti di utilizzo.
-- **Claude Code** richiede [Claude Code](https://code.claude.com/docs/en/overview) con accesso effettuato, Node.js e [ccstatusline](https://github.com/sirmalloc/ccstatusline). La versione provata è installabile con `npm install -g ccstatusline@2.2.34`. QuotaBar riconosce anche quella versione nella cache locale di npx.
+Configure the services you want to use. If one is missing, the other continues to update.
 
-### Compilazione facoltativa
+- **Codex** requires the [Codex CLI](https://github.com/openai/codex). Sign in with an account that reports usage limits.
+- **Claude Code** requires [Claude Code](https://code.claude.com/docs/en/overview), Node.js and [ccstatusline](https://github.com/sirmalloc/ccstatusline). Sign in to Claude Code and install the tested version of ccstatusline with `npm install -g ccstatusline@2.2.34`. QuotaBar also recognizes that version in the local npx cache.
 
-Per compilare dai sorgenti servono gli strumenti di sviluppo Apple con Swift. La build crea una app universale con firma locale ad hoc.
+### Building from source (optional)
+
+To compile from source, you need Apple development tools with Swift. The build creates a universal app with an ad hoc local signature.
 
 ```sh
 git clone https://github.com/mdrzn/QuotaBar.git
@@ -50,43 +52,43 @@ cd QuotaBar
 open build/QuotaBar.app
 ```
 
-Per tenerla nella cartella Applicazioni personale, esci da QuotaBar e sposta `build/QuotaBar.app` in `~/Applications`. Aprila dalla nuova posizione e attiva **Apri al login** se vuoi avviarla automaticamente. La compilazione usa una firma locale ad hoc.
+To keep QuotaBar in your personal Applications folder, quit the app and move `build/QuotaBar.app` to `~/Applications`. Open it from the new location and enable **Apri al login** (Open at login) if desired. The build uses a local ad hoc signature.
 
-## Aggiornamenti
+## Updates
 
-QuotaBar 1.2.0 può riavviarsi per applicare un aggiornamento verificato dopo 30 secondi senza input, con il pannello chiuso e la lettura delle quote terminata. Disattiva il riavvio in **Aggiornamenti** per installare alla chiusura oppure disattiva il download automatico per scegliere quando scaricare. Sparkle verifica le firme del feed e dello ZIP.
+QuotaBar 1.2.0 can restart to apply a verified update after 30 seconds of inactivity, once the panel is closed and the quota check has finished. Under **Aggiornamenti** (Updates), turn off automatic restarts to install on quit, or turn off automatic downloads to choose when to download. Sparkle verifies the signatures of the feed and ZIP archive.
 
-La prima compilazione scarica Sparkle e ne verifica il checksum. Per pubblicare una release, salva la nuova `VERSION` in un commit ed esegui `./prepare-release.sh` con la chiave originale nel Portachiavi (`io.github.mdrzn.QuotaBar`). Pubblica insieme i quattro file di `dist/vX.Y.Z` nella release stabile `vX.Y.Z` su GitHub. Conserva una copia privata della chiave fuori dal repository.
+The first build downloads Sparkle and verifies its checksum. To publish a release, commit the updated `VERSION` and run `./prepare-release.sh` with the original signing key in Keychain (`io.github.mdrzn.QuotaBar`). Attach all four files from `dist/vX.Y.Z` to the same stable `vX.Y.Z` release on GitHub. Keep a private backup of the key outside the repository.
 
-## Come leggere i dati
+## Reading the menu bar
 
-- A sinistra trovi Claude Code, a destra Codex. Le cifre indicano la **percentuale consumata**. Le icone cambiano colore al 75% e al 90%.
-- QuotaBar aggiorna i dati ogni tre minuti, al risveglio del Mac e quando premi la freccia circolare. I tempi di reset seguono il fuso orario del Mac.
-- Un punto dopo la percentuale segnala una lettura fallita o dati vecchi di oltre 15 minuti. Il trattino indica una quota assente o una finestra scaduta.
-- Le finestre disponibili dipendono dal piano. Se più file della cache di Claude corrispondono alla stessa percentuale, viene mostrato solo il dato settimanale.
-- Le frecce accanto ai servizi aprono le rispettive pagine di utilizzo.
+- Claude Code appears on the left and Codex on the right. The numbers show the **percentage used**. The icons change color at 75% and 90%.
+- QuotaBar checks every three minutes, when your Mac wakes up and when you click the circular arrow. Reset times use your Mac’s time zone.
+- A dot after the percentage signals a failed read or data older than 15 minutes. The dash indicates a missing quota or an expired window.
+- Available windows depend on your plan. If multiple files in Claude's cache correspond to the same percentage, only the weekly data is shown.
+- The arrows next to services open their respective usage pages.
 
-## Dati e dipendenze
+## Data and dependencies
 
-Il lettore delle quote e l’interfaccia sono scritti in Swift. Codex espone i limiti tramite `account/rateLimits/read` su stdio. Per Claude il lettore esegue ccstatusline con una configurazione separata, legge la sua cache locale e interroga `claude auth status --json` per il piano.
+The quota reader and interface are written in Swift. Codex exposes limits via `account/rateLimits/read` on stdio. For Claude, the reader runs ccstatusline with a separate configuration, reads its local cache, and queries `claude auth status --json` for the plan.
 
-Le CLI possono contattare i rispettivi servizi con le autorizzazioni già presenti sul Mac. QuotaBar non richiede una chiave API aggiuntiva, permessi di Accessibilità o registrazione dello schermo. Non include telemetria propria. Le interfacce delle CLI e la struttura della cache possono cambiare.
+CLIs can contact their respective services using permissions already present on Mac. QuotaBar does not require an additional API key, Accessibility permissions, or screen recording registration. It includes no proprietary telemetry. CLI interfaces and cache structure may change.
 
-Se un servizio resta vuoto, controlla che i suoi comandi siano disponibili in `~/.local/bin`, `/opt/homebrew/bin` o `/usr/local/bin`. Le applicazioni avviate dal Finder non caricano necessariamente la configurazione della shell.
+If a service remains empty, check that its commands are available in `~/.local/bin`, `/opt/homebrew/bin`, or `/usr/local/bin`. Applications launched from Finder do not necessarily load the shell configuration.
 
-## Sviluppo
+## Development
 
-I test usano dati sintetici e non richiedono account. Dopo la build, la modalità di anteprima rigenera le immagini in `docs/` con numeri di esempio.
+Tests use synthetic data and do not require accounts. After build, preview mode regenerates images in `docs/` with example numbers.
 
 ```sh
 ./release.sh  # compila, esegue i test e verifica il pacchetto
 build/QuotaBar.app/Contents/MacOS/QuotaBar --preview
 ```
 
-Per segnalare un problema, indica la versione di macOS e delle CLI coinvolte. Evita di allegare credenziali, cache o schermate di account personali.
+To report an issue, indicate the macOS and CLI versions involved. Avoid attaching credentials, cache, or personal account screenshots.
 
-## Licenza
+## License
 
 [GNU Affero General Public License v3.0 only](LICENSE) · SPDX `AGPL-3.0-only`
 
-Progetto indipendente, senza affiliazione con OpenAI o Anthropic.
+Independent project, no affiliation with OpenAI or Anthropic.
